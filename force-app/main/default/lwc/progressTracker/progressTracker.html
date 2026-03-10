@@ -1,0 +1,106 @@
+<template>
+	<div class="progress-container">
+		<h2 class="section-title">📊 Your Learning Progress</h2>
+
+		<!-- Stats Cards -->
+		<div class="stats-section">
+			<template for:each={statsData} for:item="stat">
+				<div class="stat-card" key={stat.label}>
+					<lightning-icon
+						icon-name={stat.icon}
+						size="medium"
+						class="stat-icon">
+					</lightning-icon>
+					<p class="stat-label">{stat.label}</p>
+					<p class="stat-value">{stat.value}</p>
+				</div>
+			</template>
+		</div>
+
+		<!-- Overall Progress Bar -->
+		<div class="overall-progress">
+			<h3>Overall Completion</h3>
+			<lightning-progress-bar
+				value={getTotalProgress}
+				size="large">
+			</lightning-progress-bar>
+			<p class="progress-percentage">{getTotalProgress}% Complete</p>
+		</div>
+
+		<!-- Topics Details -->
+		<div class="topics-list">
+			<h3>Topic Breakdown</h3>
+			<template for:each={allTopics} for:item="topic">
+				<div key={topic.id} class="topic-item">
+					<div class="topic-header-row" data-topic-id={topic.id} onclick={toggleTopicExpand}>
+						<div class="topic-info">
+							<lightning-icon
+								icon-name={topic.icon}
+								size="small"
+								class="topic-item-icon">
+							</lightning-icon>
+							<span class="topic-name">{topic.title}</span>
+							<template if:true="{getTopicProgress(topic.id).completed}">
+								<span class="status-badge completed" title="Completed">✓ Done</span>
+							</template>
+							<template if:false="{getTopicProgress(topic.id).completed}">
+								<span class="status-badge pending">Pending</span>
+							</template>
+						</div>
+						<div class="expand-icon">
+							<template if:true="{isTopicExpanded(topic.id)}">
+								<lightning-icon icon-name="utility:chevrondown"></lightning-icon>
+							</template>
+							<template if:false="{isTopicExpanded(topic.id)}">
+								<lightning-icon icon-name="utility:chevronright"></lightning-icon>
+							</template>
+						</div>
+					</div>
+
+					<!-- Expanded Details -->
+					<template if:true="{isTopicExpanded(topic.id)}">
+						<div class="topic-details">
+							<div class="detail-row">
+								<span class="detail-label">Status:</span>
+								<span class="detail-value">
+									<template if:true="{getTopicProgress(topic.id).completed}">
+										✓ Completed
+									</template>
+									<template if:false="{getTopicProgress(topic.id).completed}">
+										Not Started
+									</template>
+								</span>
+							</div>
+							<div class="detail-row">
+								<span class="detail-label">Progress:</span>
+								<span class="detail-value">{getTopicProgress(topic.id).progress}%</span>
+							</div>
+							<div class="detail-row">
+								<span class="detail-label">Completed Date:</span>
+								<span class="detail-value">{formatDate(getTopicProgress(topic.id).completedDate)}</span>
+							</div>
+							<div class="detail-row">
+								<span class="detail-label">Lessons:</span>
+								<span class="detail-value">{topic.lessons}</span>
+							</div>
+						</div>
+					</template>
+				</div>
+			</template>
+		</div>
+
+		<!-- Motivation Section -->
+		<div class="motivation-section">
+			<template if:true={getTotalProgress}>
+				<p class="motivation-text">
+					🎉 Great progress! You've completed {getCompletedCount} out of {allTopics.length} topics.
+				</p>
+			</template>
+			<template if:false={getTotalProgress}>
+				<p class="motivation-text">
+					🚀 Start your LWC learning journey now! Pick your first topic and begin.
+				</p>
+			</template>
+		</div>
+	</div>
+</template>
