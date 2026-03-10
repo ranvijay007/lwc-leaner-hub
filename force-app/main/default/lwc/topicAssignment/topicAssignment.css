@@ -1,0 +1,286 @@
+.assignment-container {
+	padding: 1.5rem;
+	background-color: #f4f4f4;
+	min-height: 100vh;
+}
+
+.assignment-header {
+	background: white;
+	padding: 1.5rem;
+	border-radius: 8px;
+	margin-bottom: 2rem;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+	margin-bottom: 1rem;
+}
+
+.assignment-title-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+.assignment-title-row h2 {
+	margin: 0;
+	font-size: 1.75rem;
+	color: #0b5394;
+}
+
+.difficulty-badge {
+	display: inline-block;
+	padding: 0.5rem 1rem;
+	border-radius: 20px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.difficulty-badge.badge-beginner {
+	background-color: #d4edda;
+	color: #155724;
+}
+
+.difficulty-badge.badge-intermediate {
+	background-color: #fff3cd;
+	color: #856404;
+}
+
+.difficulty-badge.badge-advanced {
+	background-color: #f8d7da;
+	color: #721c24;
+}
+
+.assignment-counter {
+	color: #666;
+	font-size: 0.95rem;
+	margin: 0;
+}
+
+.points-display {
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: #04844b;
+	margin: 0.5rem 0 0 0;
+}
+
+.points-value {
+	background: linear-gradient(135deg, #d4edda 0%, #e7f3ff 100%);
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
+}
+
+.progress-bar {
+	margin-top: 1rem;
+}
+
+.assignment-card {
+	margin-bottom: 2rem;
+	border-radius: 8px;
+}
+
+.assignment-content {
+	padding: 2rem;
+}
+
+.section {
+	margin-bottom: 2rem;
+}
+
+.section-title {
+	font-size: 1.3rem;
+	color: #0b5394;
+	font-weight: bold;
+	margin: 0 0 1rem 0;
+}
+
+.description-text {
+	font-size: 1.05rem;
+	line-height: 1.6;
+	color: #333;
+	margin: 0;
+}
+
+.instructions-list {
+	list-style-position: inside;
+	padding-left: 1rem;
+	margin: 0;
+}
+
+.instruction-item {
+	margin-bottom: 0.75rem;
+	padding-left: 0.5rem;
+	color: #333;
+	line-height: 1.5;
+}
+
+.instruction-item span {
+	margin-left: 0.5rem;
+}
+
+.outcome-text {
+	background-color: #e7f3ff;
+	padding: 1rem;
+	border-left: 4px solid #0b5394;
+	border-radius: 4px;
+	margin: 0;
+	color: #0b5394;
+}
+
+.hints-section {
+	background-color: #fff9e6;
+	padding: 1.5rem;
+	border-radius: 6px;
+	border-left: 4px solid #ffb81d;
+}
+
+.hints-list {
+	margin: 0;
+	padding-left: 1.5rem;
+}
+
+.hint-item {
+	margin-bottom: 0.5rem;
+	color: #856404;
+	line-height: 1.5;
+}
+
+.work-area {
+	background-color: #f9f9f9;
+	padding: 1.5rem;
+	border-radius: 6px;
+	border: 1px dashed #0b5394;
+}
+
+.work-instructions {
+	color: #666;
+	font-weight: 500;
+	margin-bottom: 1rem;
+}
+
+.submission-buttons {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+	margin-top: 1.5rem;
+	flex-wrap: wrap;
+}
+
+.submission-buttons lightning-button {
+	min-width: 150px;
+}
+
+.success-card {
+	background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+	border: 2px solid #28a745;
+	margin-bottom: 2rem;
+}
+
+.success-message {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.5rem;
+	text-align: center;
+}
+
+.success-icon {
+	color: #28a745;
+	flex-shrink: 0;
+}
+
+.completion-text {
+	margin: 0;
+	color: #155724;
+	font-weight: 500;
+	font-size: 1.1rem;
+}
+
+.navigation-section {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	margin-bottom: 2rem;
+	flex-wrap: wrap;
+}
+
+.navigation-section lightning-button {
+	flex: 1;
+	min-width: 150px;
+}
+
+.summary-card {
+	border-radius: 8px;
+}
+
+.summary-card h3 {
+	margin-top: 0;
+	color: #0b5394;
+	font-weight: bold;
+}
+
+.summary-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 1rem;
+}
+
+.stat {
+	background-color: #f9f9f9;
+	padding: 1rem;
+	border-radius: 6px;
+	text-align: center;
+	border-left: 3px solid #0b5394;
+}
+
+.stat-label {
+	display: block;
+	color: #666;
+	font-size: 0.9rem;
+	margin-bottom: 0.5rem;
+}
+
+.stat-value {
+	display: block;
+	font-size: 1.5rem;
+	font-weight: bold;
+	color: #0b5394;
+}
+
+@media (max-width: 768px) {
+	.assignment-container {
+		padding: 1rem;
+	}
+
+	.assignment-content {
+		padding: 1rem;
+	}
+
+	.assignment-title-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.difficulty-badge {
+		align-self: flex-start;
+	}
+
+	.submission-buttons {
+		flex-direction: column;
+	}
+
+	.submission-buttons lightning-button {
+		width: 100%;
+	}
+
+	.navigation-section lightning-button {
+		width: 100%;
+	}
+
+	.summary-stats {
+		grid-template-columns: 1fr;
+	}
+}

@@ -1,0 +1,136 @@
+<template>
+	<div class="assignment-container">
+		<!-- Assignment Header -->
+		<div class="assignment-header">
+			<div class="header-content">
+				<div class="assignment-title-row">
+					<h2>{currentAssignmentData.title}</h2>
+					<span class={difficultyClass}>
+						{currentAssignmentData.difficulty}
+					</span>
+				</div>
+				<p class="assignment-counter">Assignment {currentAssignment+1} of {assignments.length}</p>
+				<p class="points-display">
+					<span class="points-value">{currentAssignmentData.points} Points</span>
+				</p>
+			</div>
+			<lightning-progress-bar 
+				value="{((currentAssignment+1)/assignments.length)*100}"
+				size="large" 
+				class="progress-bar">
+			</lightning-progress-bar>
+		</div>
+
+		<!-- Assignment Content -->
+		<lightning-card class="assignment-card">
+			<div class="assignment-content">
+				<!-- Description -->
+				<div class="section">
+					<h3 class="section-title">📋 Description</h3>
+					<p class="description-text">{currentAssignmentData.description}</p>
+				</div>
+
+				<!-- Instructions -->
+				<div class="section">
+					<h3 class="section-title">✅ Instructions</h3>
+					<ol class="instructions-list">
+						<template for:each={currentAssignmentData.instructions} for:item="instruction">
+							<li key={instruction} class="instruction-item">
+								<span>{instruction}</span>
+							</li>
+						</template>
+					</ol>
+				</div>
+
+				<!-- Expected Outcome -->
+				<div class="section">
+					<h3 class="section-title">🎯 Expected Outcome</h3>
+					<p class="outcome-text">{currentAssignmentData.expectedOutcome}</p>
+				</div>
+
+				<!-- Hints Section -->
+				<template if:true={currentAssignmentData.hints}>
+					<div class="section hints-section">
+						<h3 class="section-title">💡 Helpful Hints</h3>
+						<ul class="hints-list">
+							<template for:each={currentAssignmentData.hints} for:item="hint">
+								<li key={hint} class="hint-item">
+									<span>{hint}</span>
+								</li>
+							</template>
+						</ul>
+					</div>
+				</template>
+
+				<!-- Work Area -->
+				<div class="section work-area">
+					<h3 class="section-title">📝 Your Work</h3>
+					<p class="work-instructions">Describe your solution or paste your code below:</p>
+					<lightning-input
+						type="textarea"
+						rows="10"
+						placeholder="Paste your code or describe your implementation here...">
+					</lightning-input>
+				</div>
+
+				<!-- Submission Button -->
+				<div class="submission-buttons">
+					<lightning-button
+						label="Submit Assignment"
+						variant="success"
+						size="large"
+						onclick={submitQuiz}>
+					</lightning-button>
+					<lightning-button
+						label="Reset"
+						onclick={resetAssignment}>
+					</lightning-button>
+				</div>
+			</div>
+		</lightning-card>
+
+		<!-- Status Section -->
+		<template if:true="{submittedAnswers.has(currentAssignmentData.id)}">
+			<lightning-card class="success-card">
+				<div class="success-message">
+					<lightning-icon icon-name="utility:success" size="large" class="success-icon"></lightning-icon>
+					<p class="completion-text">Great job! You've completed this assignment and earned {currentAssignmentData.points} points!</p>
+				</div>
+			</lightning-card>
+		</template>
+
+		<!-- Navigation Buttons -->
+		<div class="navigation-section">
+			<lightning-button
+				label="← Previous Assignment"
+				disabled={isFirstAssignment}
+				onclick={previousAssignment}>
+			</lightning-button>
+			<lightning-button
+				label="Next Assignment →"
+				disabled={isLastAssignment}
+				variant="brand"
+				onclick={nextAssignment}>
+			</lightning-button>
+		</div>
+
+		<!-- Points Summary -->
+		<lightning-card class="summary-card">
+			<h3>📊 Your Progress</h3>
+			<div class="summary-stats">
+				<div class="stat">
+					<span class="stat-label">Completed</span>
+					<span class="stat-value">{submittedAnswers.size} / {assignments.length}</span>
+				</div>
+				<div class="stat">
+					<span class="stat-label">Points Earned</span>
+					<span class="stat-value">{earnedPoints} / {totalPoints}</span>
+				</div>
+				<div class="stat">
+					<span class="stat-label">Completion %</span>
+					<span class="stat-value">{((submittedAnswers.size/assignments.length)*100).toFixed(0)}%</span>
+				</div>
+			</div>
+		</lightning-card>
+	</div>
+</template>
