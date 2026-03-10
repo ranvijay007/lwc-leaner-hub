@@ -1,0 +1,107 @@
+<template>
+	<div class="content-container">
+		<!-- Lesson Navigation Header -->
+		<div class="lesson-header">
+			<div class="lesson-info">
+				<h2>{currentLessonData.title}</h2>
+				<p class="lesson-number">Lesson {currentLesson+1} of {lessonContent.length}</p>
+			</div>
+			<lightning-progress-bar value={progressPercentage} size="large" class="lesson-progress"></lightning-progress-bar>
+		</div>
+
+		<!-- Lesson Content -->
+		<lightning-card class="lesson-card">
+			<div class="lesson-body">
+				<!-- Description -->
+				<p class="lesson-description">{currentLessonData.description}</p>
+
+				<!-- Key Points Section -->
+				<div class="section">
+					<h3 class="section-title">📌 Key Points</h3>
+					<ul class="key-points-list">
+						<template for:each={currentLessonData.keyPoints} for:item="point">
+							<li key={point} class="key-point-item">
+								<span class="checkmark">✓</span>
+								<span>{point}</span>
+							</li>
+						</template>
+					</ul>
+				</div>
+
+				<!-- Code Example Section -->
+				<template if:true={currentLessonData.codeExample}>
+					<div class="section">
+						<h3 class="section-title">💻 Code Example</h3>
+						<div class="code-block">
+							<pre><code>{currentLessonData.codeExample}</code></pre>
+							<button class="copy-btn" onclick={copyCode} title="Copy code">📋 Copy</button>
+						</div>
+					</div>
+				</template>
+
+				<!-- Quick Quiz (Optional) -->
+				<div class="section">
+					<h3 class="section-title">❓ Test Your Knowledge</h3>
+					<p class="quiz-prompt">Can you explain the key concept of this lesson?</p>
+					<div class="quiz-section">
+						<lightning-input
+							type="textarea"
+							label="Your Answer"
+							rows="5"
+							placeholder="Type your understanding here...">
+						</lightning-input>
+						<lightning-button
+							label="Submit Answer"
+							variant="success"
+							class="submit-btn"
+							onclick={submitQuiz}>
+						</lightning-button>
+					</div>
+				</div>
+			</div>
+		</lightning-card>
+
+		<!-- Navigation and Actions -->
+		<div class="lesson-footer">
+			<div class="navigation-buttons">
+				<lightning-button
+					label="← Previous Lesson"
+					disabled={isFirstLesson}
+					onclick={previousLesson}>
+				</lightning-button>
+				<lightning-button
+					label="Next Lesson →"
+					disabled={isLastLesson}
+					variant="brand"
+					onclick={nextLesson}>
+				</lightning-button>
+			</div>
+			<template if:true={isLastLesson}>
+				<lightning-button
+					label="✓ Mark as Complete"
+					variant="success"
+					onclick={markAsComplete}>
+				</lightning-button>
+			</template>
+		</div>
+
+		<!-- Resources and References -->
+		<lightning-card class="resources-card">
+			<h3 class="section-title">📚 Additional Resources</h3>
+			<div class="resources-list">
+				<div class="resource-item">
+					<lightning-icon icon-name="utility:link" size="small"></lightning-icon>
+					<span>Salesforce LWC Documentation</span>
+				</div>
+				<div class="resource-item">
+					<lightning-icon icon-name="utility:link" size="small"></lightning-icon>
+					<span>Related Trailhead Module</span>
+				</div>
+				<div class="resource-item">
+					<lightning-icon icon-name="utility:link" size="small"></lightning-icon>
+					<span>GitHub Repository</span>
+				</div>
+			</div>
+		</lightning-card>
+	</div>
+</template>

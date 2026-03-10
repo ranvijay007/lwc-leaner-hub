@@ -1,0 +1,242 @@
+.content-container {
+	padding: 1.5rem;
+	background-color: #f4f4f4;
+	min-height: 100vh;
+}
+
+.lesson-header {
+	margin-bottom: 2rem;
+	background: white;
+	padding: 1.5rem;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lesson-info h2 {
+	font-size: 1.75rem;
+	color: #0b5394;
+	margin: 0 0 0.5rem 0;
+}
+
+.lesson-number {
+	color: #666;
+	font-size: 0.9rem;
+	margin: 0;
+}
+
+.lesson-progress {
+	margin-top: 1rem;
+}
+
+.lesson-card {
+	margin-bottom: 2rem;
+	border-radius: 8px;
+}
+
+.lesson-body {
+	padding: 2rem;
+}
+
+.lesson-description {
+	font-size: 1.1rem;
+	line-height: 1.6;
+	color: #333;
+	margin-bottom: 2rem;
+}
+
+.section {
+	margin-bottom: 2rem;
+}
+
+.section-title {
+	font-size: 1.3rem;
+	color: #0b5394;
+	font-weight: bold;
+	margin: 0 0 1rem 0;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.key-points-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.key-point-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 0.75rem;
+	margin-bottom: 0.5rem;
+	background-color: #f9f9f9;
+	border-left: 3px solid #0b5394;
+	border-radius: 4px;
+}
+
+.checkmark {
+	color: #04844b;
+	font-weight: bold;
+	flex-shrink: 0;
+	margin-top: 0.25rem;
+}
+
+.key-point-item span:last-child {
+	color: #333;
+	line-height: 1.5;
+}
+
+.code-block {
+	background-color: #1e1e1e;
+	color: #d4d4d4;
+	padding: 1.5rem;
+	border-radius: 6px;
+	overflow-x: auto;
+	position: relative;
+	font-family: 'Courier New', monospace;
+}
+
+.code-block pre {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.copy-btn {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	background: transparent;
+	border: 1px solid #666;
+	color: #d4d4d4;
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.85rem;
+	transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+	background: #333;
+	border-color: #0b5394;
+	color: #0b5394;
+}
+
+.quiz-section {
+	background-color: #f9f9f9;
+	padding: 1rem;
+	border-radius: 6px;
+	margin-top: 1rem;
+}
+
+.quiz-prompt {
+	font-size: 1rem;
+	color: #666;
+	margin-bottom: 1rem;
+}
+
+.submit-btn {
+	width: 100%;
+	margin-top: 1rem;
+}
+
+.lesson-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 2rem;
+	flex-wrap: wrap;
+}
+
+.navigation-buttons {
+	display: flex;
+	gap: 1rem;
+	flex: 1;
+	flex-wrap: wrap;
+}
+
+.navigation-buttons lightning-button {
+	flex: 1;
+	min-width: 150px;
+}
+
+.resources-card {
+	border-radius: 8px;
+	padding: 1.5rem;
+}
+
+.resources-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 1rem;
+}
+
+.resource-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem;
+	background-color: #e7f3ff;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.resource-item:hover {
+	background-color: #d4edda;
+	transform: translateX(4px);
+}
+
+.resource-item lightning-icon {
+	color: #0b5394;
+	flex-shrink: 0;
+}
+
+.resource-item span {
+	color: #0b5394;
+	font-weight: 500;
+}
+
+@media (max-width: 768px) {
+	.content-container {
+		padding: 1rem;
+	}
+
+	.lesson-body {
+		padding: 1rem;
+	}
+
+	.lesson-info h2 {
+		font-size: 1.4rem;
+	}
+
+	.lesson-footer {
+		flex-direction: column;
+	}
+
+	.navigation-buttons {
+		width: 100%;
+	}
+
+	.navigation-buttons lightning-button {
+		width: 100%;
+	}
+
+	.code-block {
+		font-size: 0.8rem;
+		padding: 1rem;
+	}
+
+	.copy-btn {
+		top: 0.5rem;
+		right: 0.5rem;
+		padding: 0.4rem 0.8rem;
+		font-size: 0.75rem;
+	}
+
+	.resources-list {
+		grid-template-columns: 1fr;
+	}
+}
