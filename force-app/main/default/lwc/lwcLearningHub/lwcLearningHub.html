@@ -1,0 +1,128 @@
+<template>
+	<!-- Navigation Header -->
+	<lightning-card class="header-card">
+		<div class="header-content">
+			<h1 class="page-title">⚡ LWC Interactive Learning Hub</h1>
+			<p class="subtitle">Master Lightning Web Components - Spring 2026</p>
+			<lightning-progress-bar value="{totalProgress}" size="large" class="progress-bar"></lightning-progress-bar>
+			<p class="progress-text">{totalProgress}% Complete</p>
+		</div>
+	</lightning-card>
+
+	<!-- Home View -->
+	<template if:true={isHomeView}>
+		<div class="main-container">
+			<div class="action-bar">
+				<lightning-button
+					label="View Progress"
+					icon-name="utility:chart"
+					variant="brand"
+					onclick={handleProgressView}>
+				</lightning-button>
+			</div>
+
+			<div class="topics-grid">
+				<template for:each={topics} for:item="topic">
+					<lightning-card key={topic.id} class="topic-card">
+						<div class="topic-header">
+							<lightning-icon
+								icon-name={topic.icon}
+								size="large"
+								class="topic-icon">
+							</lightning-icon>
+							<div class="topic-badges">
+								<template if:true="{getTopicProgress(topic.id).completed}">
+									<span class="badge badge-completed">✓ Completed</span>
+								</template>
+								<span class="badge badge-lessons">{topic.lessons} Lessons</span>
+							</div>
+						</div>
+						<h2 class="topic-title">{topic.title}</h2>
+						<p class="topic-description">{topic.description}</p>
+						<div class="topic-footer">
+							<lightning-button
+								label="Start Learning"
+								icon-name="utility:forward"
+								data-topic-id={topic.id}
+								onclick={handleTopicSelect}
+								variant="brand"
+								size="small">
+							</lightning-button>
+						</div>
+					</lightning-card>
+				</template>
+			</div>
+		</div>
+	</template>
+
+	<!-- Topic View -->
+	<template if:true={isTopicView}>
+		<lightning-card class="topic-view-card">
+			<div class="action-bar">
+				<lightning-button
+					label="← Back to Topics"
+					icon-name="utility:back"
+					onclick={handleBackToHome}>
+				</lightning-button>
+				<lightning-button
+					label="View Assignment"
+					icon-name="utility:task"
+					variant="brand"
+					onclick={handleAssignmentClick}>
+				</lightning-button>
+			</div>
+
+			<div class="topic-content">
+				<h2>{currentTopic.title}</h2>
+				<p class="topic-intro">{currentTopic.description}</p>
+
+				<!-- Dynamic Topic Content Slot -->
+				<template if:true={isTopicSelected}>
+					<c-topic-content
+						topic-id={currentTopic.id}
+						onprogressupdated={saveProgress}>
+					</c-topic-content>
+				</template>
+			</div>
+		</lightning-card>
+	</template>
+
+	<!-- Assignment View -->
+	<template if:true={isAssignmentView}>
+		<lightning-card class="assignment-view-card">
+			<div class="action-bar">
+				<lightning-button
+					label="← Back to Topic"
+					icon-name="utility:back"
+					onclick={handleBackToHome}>
+				</lightning-button>
+			</div>
+
+			<div class="assignment-content">
+				<h2>Assignment: {currentTopic.title}</h2>
+				<c-topic-assignment
+					topic-id={currentTopic.id}
+					onsubmitcompleted={saveProgress}>
+				</c-topic-assignment>
+			</div>
+		</lightning-card>
+	</template>
+
+	<!-- Progress View -->
+	<template if:true={isProgressView}>
+		<lightning-card class="progress-view-card">
+			<div class="action-bar">
+				<lightning-button
+					label="← Back to Home"
+					icon-name="utility:back"
+					onclick={handleBackToHome}>
+				</lightning-button>
+			</div>
+
+			<c-progress-tracker
+				user-progress={userProgress}
+				all-topics={topics}>
+			</c-progress-tracker>
+		</lightning-card>
+	</template>
+</template>
